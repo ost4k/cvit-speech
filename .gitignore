@@ -1,0 +1,11 @@
+.local/
+node_modules/
+__pycache__/
+*.log
+*.log.*
+.venv*/
+.env
+.env.*
+vendor/tinyasr/**/target/
+native/target/
+/target/

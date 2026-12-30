@@ -1,0 +1,9 @@
+{
+  "name": "@cvit/speech-audiobook-demo",
+  "version": "0.0.1",
+  "private": true,
+  "license": "Apache-2.0",
+  "dependencies": {
+    "ogg-opus-decoder": "1.7.5"
+  }
+}

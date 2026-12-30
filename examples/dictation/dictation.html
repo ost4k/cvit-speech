@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cvit Speech · Local dictation</title>
+<style>
+  body { font: 1.1rem/1.6 system-ui; color-scheme: light dark; max-width: 40rem; margin: 8vh auto; padding: 1rem; }
+  select, button { font: inherit; padding: .4em .8em; }
+  #partial { opacity: .65; }
+  article { padding: 1em; border: 1px solid currentColor; min-height: 6em; border-radius: .5em; }
+</style>
+<main>
+  <h1>Local dictation</h1>
+  <p>Speech stays on your device. The first session loads about 36–40 MB of model files.</p>
+  <label>Language
+    <select id="language">
+      <option value="uk">Ukrainian</option>
+      <option value="en">English</option>
+      <option value="uk,en">Ukrainian and English</option>
+    </select>
+  </label>
+  <button id="toggle">Start</button>
+  <p role="status" id="status">Ready</p>
+  <article><span id="committed"></span><span id="partial"></span></article>
+</main>
+<script type="module" src="./dictation.mjs"></script>
+</html>

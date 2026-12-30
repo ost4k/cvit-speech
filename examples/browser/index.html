@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cvit Speech — audio transcription</title>
+  <link rel="stylesheet" href="./speech.css">
+  <script type="module" src="./main.mjs"></script>
+</head>
+<body>
+  <header class="site" aria-label="Cvit Speech"><div class="shell brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>Cvit Speech</div></header>
+  <main class="shell">
+    <div class="intro"><h1>Audio transcription</h1></div>
+    <div class="workspace">
+      <section class="panel config" aria-labelledby="source">
+        <div class="panel-head"><h2 id="source">Source</h2></div>
+        <div class="panel-body">
+          <fieldset class="switch" id="source-switch" aria-label="Source type">
+            <label><input type="radio" name="source" value="file" checked><span>File</span></label>
+            <label><input type="radio" name="source" value="live"><span>Live dictation</span></label>
+          </fieldset>
+          <div class="source-content" id="source-content" data-source="file">
+            <div class="source-layer" id="file-fields">
+              <div class="field">Audio file</div>
+              <div class="file-picker">
+                <label class="button secondary file-label" for="file">Choose file</label>
+                <input id="file" type="file" accept=".wav,.ogg,.opus,audio/wav,audio/ogg" aria-label="Choose file" aria-describedby="file-help">
+              </div>
+              <p id="selected-file" class="filename" hidden></p>
+              <p id="file-help" class="hint">WAV, OGG, or OPUS.</p>
+              <details class="samples"><summary>Sample recordings</summary><div class="button-row">
+                <button class="text" data-sample="uk">Ukrainian</button>
+                <button class="text" data-sample="en">English</button>
+                <button class="text" data-sample="mixed">Mixed-language recording</button>
+              </div></details>
+            </div>
+            <div class="source-layer" id="live-fields" inert>
+              <div class="field">Microphone</div>
+              <p class="hint">Allow microphone access, then start speaking. Interim text appears as you speak, and timestamps are refined after you stop.</p>
+            </div>
+          </div>
+          <label class="field" for="language">Recognition language</label>
+          <div class="select-wrap"><select id="language">
+            <option value="uk">Ukrainian</option><option value="en">English</option><option value="uk,en">Ukrainian + English</option>
+          </select><span aria-hidden="true"></span></div>
+          <fieldset class="location" id="backend-switch">
+            <legend class="field">Processing location</legend>
+            <div class="switch">
+              <label><input type="radio" name="backend" value="browser" checked><span>In the browser</span></label>
+              <label><input type="radio" name="backend" value="server" disabled><span>On the server</span></label>
+            </div>
+          </fieldset>
+          <p id="location-hint" class="hint">Audio stays in the browser. The first run requires the model (about 36 MB).</p>
+          <div id="server-options" hidden>
+            <label class="field" for="effort">Processing mode</label>
+            <div class="select-wrap"><select id="effort">
+              <option value="eco">Economy</option><option value="auto" disabled>Automatic</option><option value="max" disabled>Maximum</option>
+            </select><span aria-hidden="true"></span></div>
+            <p id="effort-hint" class="hint"></p>
+          </div>
+          <div id="browser-options" hidden>
+            <details><summary>Chapters from TXT</summary>
+              <label class="field" for="chapters">Chapter timestamp file</label><input id="chapters" type="file" accept=".txt,text/plain">
+            </details>
+          </div>
+          <span id="model-status" hidden></span>
+        </div>
+        <div class="panel-foot actions">
+          <button id="load" type="button" hidden>Prepare model</button>
+          <button id="run" class="button primary" type="button" disabled>Transcribe</button>
+          <button id="mic-start" class="button primary" type="button" hidden>Start dictation</button>
+          <button id="mic-stop" class="button primary" type="button" hidden>Stop dictation</button>
+          <button id="book-pause" class="button secondary" type="button" hidden>Pause</button>
+          <button id="cancel" class="button secondary" type="button" hidden>Cancel</button>
+        </div>
+      </section>
+      <section class="panel result" aria-labelledby="result-title">
+        <div class="panel-head"><h2 id="result-title">Transcript and timestamps</h2><span id="state" class="state" data-state="idle">Waiting for a source</span></div>
+        <div class="panel-body result-body" aria-label="Transcription result">
+          <div id="activity">
+            <progress id="progress" max="1" value="0" aria-label="Transcription progress"></progress>
+            <div class="hint" id="book-status"></div>
+            <div class="hint" id="worker-summary"></div>
+            <ol class="parts" id="parts" aria-label="Audio chunks"></ol>
+            <ul class="workers" id="workers" aria-label="Worker status"></ul>
+          </div>
+          <p class="empty" id="empty">The transcript and timestamps will appear here.</p>
+          <pre id="transcript" hidden></pre>
+          <ol id="transcript-lines" aria-label="Transcript segments" hidden></ol>
+        </div>
+        <div class="panel-foot output">
+          <p class="hint" id="status" role="status">Choose an audio source.</p>
+          <div class="button-row"><button class="button primary" data-format="txt" disabled>Download TXT</button>
+          <details class="export-menu"><summary class="button secondary">Other formats</summary><div class="button-row">
+            <button class="text" data-format="json" disabled>JSON</button><button class="text" data-format="srt" disabled>SRT</button><button class="text" data-format="vtt" disabled>WebVTT</button>
+          </div></details></div>
+        </div>
+      </section>
+    </div>
+    <details class="technical"><summary>Technical details</summary>
+      <p class="hint">The browser accepts short WAV files up to 120 seconds and 32 MiB. It processes longer OGG or OPUS recordings in parts. The experimental server mode accepts files up to 512 MiB and 3 hours.</p>
+      <pre id="metrics">No measurements yet.</pre>
+      <button id="forget" class="button secondary">Clear model cache and result</button>
+      <a href="./THIRD_PARTY_NOTICES.txt">Licenses and sample sources</a>
+    </details>
+  </main>
+</body>
+</html>

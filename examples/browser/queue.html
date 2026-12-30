@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Cvit Speech — queue</title><link rel="stylesheet" href="./style.css">
+<main><h1>Local transcription queue</h1>
+<p>This server processing experiment lets this tab transcribe audio chunks from the local server.</p>
+<p>Stopping the worker ends processing in this tab. The server keeps accepted results and reassigns unfinished chunks.</p>
+<button id="start">Start worker</button> <button id="stop" disabled>Stop worker</button>
+<pre id="status" role="status">Worker stopped.</pre>
+<script type="module" src="./queue-helper.mjs"></script></main></html>

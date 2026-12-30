@@ -1,0 +1,15 @@
+{
+  "generator": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "type": "synthetic smoke fixtures; not human-speech qualification",
+  "text": {
+    "uk": "Вітаю. Сьогодні ми перевіряємо розпізнавання української мови. Аудіо залишається на цьому пристрої.",
+    "en": "Hello. Today we are testing local speech recognition. The audio stays on this device.",
+    "mixed": "Вітаю. Сьогодні ми перевіряємо розпізнавання української мови. Аудіо залишається на цьому пристрої. Hello. Today we are testing local speech recognition. The audio stays on this device."
+  },
+  "sha256": {
+    "en.wav": "c4b456db3be669514913ca45bdc881034d5dc1c8a0aaf1c678f789204ea5e255",
+    "mixed.wav": "04038fb279d75be2776b913be2c0f6b37d7ac8942008fae526645b468ea609ec",
+    "uk.wav": "1fd142e445dc33b619937bf4d5fbfd16b2eb1af368b00ed8d999b371963723ca"
+  },
+  "mixedConstruction": "uk.wav + 1 second silence + en.wav; sentence-level language switch"
+}

@@ -1,0 +1,21 @@
+[workspace]
+members = ["crates/speech-core", "crates/speech-wasm", "native"]
+exclude = ["vendor/tinyasr", "vendor/tinyasr/web/wasm"]
+default-members = ["crates/speech-core", "native"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.91.1"
+license = "Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+cvit-speech-core = { path = "crates/speech-core" }
+tinyasr = { path = "vendor/tinyasr" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"

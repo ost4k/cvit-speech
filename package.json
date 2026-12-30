@@ -1,0 +1,15 @@
+{
+  "name": "@cvit/speech",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    "./browser": "./app/local-speech.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/core.test.mjs tests/live.test.mjs tests/audiobook.test.mjs",
+    "build": "python tools/build.py",
+    "start": "python tools/serve.py"
+  }
+}

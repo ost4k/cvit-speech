@@ -1,0 +1,193 @@
+{
+  "repository": "https://github.com/dkaraush/tinyasr",
+  "revision": "ded454fb883c967cbb970a866170ada4b7f85fc9",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "Cargo.toml",
+      "bytes": 789,
+      "gitBlob": "23592e87e9ab4211b50490d267fc4fa648f87811",
+      "kind": "source"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "kind": "source"
+    },
+    {
+      "path": "README.md",
+      "bytes": 26764,
+      "gitBlob": "40dc17120ec00dd2862965c2536061c7c228d9be",
+      "kind": "source"
+    },
+    {
+      "path": "include/tinyasr.h",
+      "bytes": 12693,
+      "gitBlob": "2e97db74fb34a57ca76f9f52c70d263620d5b6be",
+      "kind": "source"
+    },
+    {
+      "path": "models/en-ru-uk.tzf.gz",
+      "bytes": 33400935,
+      "gitBlob": "b3c9fc7d8f0270eaeae847dfb85d43e81450308f",
+      "kind": "model"
+    },
+    {
+      "path": "models/silero_vad.onnx.gz",
+      "bytes": 1936861,
+      "gitBlob": "a7c248644718ed29544de783889463a292995045",
+      "kind": "model"
+    },
+    {
+      "path": "models/tinylid.bin.gz",
+      "bytes": 3878012,
+      "gitBlob": "80dfd7679551ab9c2e8e4319e77810aeadea3dd8",
+      "kind": "model"
+    },
+    {
+      "path": "src/compat.rs",
+      "bytes": 4132,
+      "gitBlob": "6edbe2439ea19afc8a26198aed9edf8c0469f93d",
+      "kind": "source"
+    },
+    {
+      "path": "src/context.rs",
+      "kind": "source",
+      "bytes": 23069,
+      "gitBlob": "b2074108a458ccb72cc081a052d439627b46e844"
+    },
+    {
+      "path": "src/fbank.rs",
+      "bytes": 6842,
+      "gitBlob": "febdeb0d80c9489d33a816bfc0523607b5438e20",
+      "kind": "source"
+    },
+    {
+      "path": "src/ffi.rs",
+      "bytes": 22087,
+      "gitBlob": "4d4f8ccce059ad3fd35fedaa4b094930252cb615",
+      "kind": "source"
+    },
+    {
+      "path": "src/file.rs",
+      "bytes": 19786,
+      "gitBlob": "d76166887bea0dc462dc1fec28fe70b1820d5095",
+      "kind": "source"
+    },
+    {
+      "path": "src/kernels.rs",
+      "bytes": 286732,
+      "gitBlob": "3d3684f215f753a8c4ac26c3e48bd6531633c454",
+      "kind": "source"
+    },
+    {
+      "path": "src/lib.rs",
+      "bytes": 13293,
+      "gitBlob": "1928d3049158f03fb7bf11316b6bd689fd520e86",
+      "kind": "source"
+    },
+    {
+      "path": "src/lid/ffi.rs",
+      "kind": "source",
+      "bytes": 12623,
+      "gitBlob": "10804f66b676f3252448dc6c2235b66fd9039ec5"
+    },
+    {
+      "path": "src/lid/gemm.rs",
+      "kind": "source",
+      "bytes": 9801,
+      "gitBlob": "41661ef2802f53588dac1a25635dc020cdecfa0d"
+    },
+    {
+      "path": "src/lid/mod.rs",
+      "kind": "source",
+      "bytes": 49462,
+      "gitBlob": "9b950bfff36681bcf38ba99db072c9ab967539eb"
+    },
+    {
+      "path": "src/model.rs",
+      "bytes": 114293,
+      "gitBlob": "d9b258861e0ffac110e8292eb1102e96e2417216",
+      "kind": "source"
+    },
+    {
+      "path": "src/no_std_runtime.rs",
+      "bytes": 2397,
+      "gitBlob": "5ff1bd27becf34e61c227847e67ee68bc4b36775",
+      "kind": "source"
+    },
+    {
+      "path": "src/onnx.rs",
+      "bytes": 9121,
+      "gitBlob": "6835a91c979cbbdaa8c4d21573bd27d5ddd08d4f",
+      "kind": "source"
+    },
+    {
+      "path": "src/par.rs",
+      "bytes": 21490,
+      "gitBlob": "d76c87d8bf20d4d2eba91fb5dd18155aaff2ded6",
+      "kind": "source"
+    },
+    {
+      "path": "src/pool.rs",
+      "bytes": 4407,
+      "gitBlob": "919ac62a427ff66c772b49bfcdb0d8f0532cdf85",
+      "kind": "source"
+    },
+    {
+      "path": "src/session.rs",
+      "bytes": 32793,
+      "gitBlob": "21ba6570779dc511cde440abbad5007941c735fe",
+      "kind": "source"
+    },
+    {
+      "path": "src/text.rs",
+      "bytes": 15110,
+      "gitBlob": "6359e554c5b568146d430256ee97fc419bdcf20a",
+      "kind": "source"
+    },
+    {
+      "path": "src/tinypar.rs",
+      "kind": "source",
+      "bytes": 45375,
+      "gitBlob": "d4dd3a7f6eaea9dea96283702713bf1239bc37ac"
+    },
+    {
+      "path": "src/vad.rs",
+      "bytes": 5859,
+      "gitBlob": "2acc62ea2a3d7727bbe1dcefd0de54e8db82f739",
+      "kind": "source"
+    },
+    {
+      "path": "src/zapformer.rs",
+      "kind": "source",
+      "bytes": 31631,
+      "gitBlob": "7a54c7270b1f40f0f43ee1199f187bddc9e7bab5"
+    },
+    {
+      "path": "web/build.sh",
+      "bytes": 2084,
+      "gitBlob": "4295112f9c7629876e0e35ab551507099ea25796",
+      "kind": "source"
+    },
+    {
+      "path": "web/tinyasr.wasm",
+      "bytes": 885977,
+      "gitBlob": "6c9551ff018670cd817e98622a7c37583d1b3834",
+      "kind": "runtime"
+    },
+    {
+      "path": "web/wasm/Cargo.toml",
+      "bytes": 378,
+      "gitBlob": "eecfad70cb208d40980a3060bd8e767b2057d75c",
+      "kind": "source"
+    },
+    {
+      "path": "web/wasm/src/lib.rs",
+      "bytes": 2968,
+      "gitBlob": "d944a0a74832bf17d6765054b4a86b3bcc941804",
+      "kind": "source"
+    }
+  ]
+}

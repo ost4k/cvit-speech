@@ -1,0 +1,17 @@
+[package]
+name = "speech-executor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cvit-speech-core.workspace = true
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10.9"
+sysinfo = { version = "0.38", default-features = false, features = ["system"] }
+tiny_http = "0.12"
+ureq = { version = "3", default-features = false, features = ["json"] }

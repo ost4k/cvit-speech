@@ -1,0 +1,38 @@
+{
+  "uk": {
+    "dataset": "google/fleurs",
+    "config": "uk_ua",
+    "split": "validation",
+    "rowIndex": 0,
+    "id": 1578,
+    "path": "1000560306296507844.wav",
+    "reference": "Потім Лаккха Сінг взяв на себе ініціативу у співі бгаджан.",
+    "sha256": "a8784fc1a87a462a8aa3946cabc10931add992999a4ab45676190258ea57f842",
+    "bytes": 224684,
+    "license": "CC-BY-4.0",
+    "attribution": "Google FLEURS / FLoRes-101 speech and text contributors; Conneau et al. (2022)",
+    "source": "https://huggingface.co/datasets/google/fleurs",
+    "changes": "Viewer-provided WAV (encoding 3, 32 bit) converted to canonical PCM16 WAV; no trimming"
+  },
+  "en": {
+    "dataset": "google/fleurs",
+    "config": "en_us",
+    "split": "validation",
+    "rowIndex": 0,
+    "id": 1548,
+    "path": "10010138729160973689.wav",
+    "reference": "When you call someone who is thousands of miles away, you are using a satellite.",
+    "sha256": "2aa36d461b9de2ee8bab4cfc489f1c7a80cae32dfc894e8fdac371faaf7f234f",
+    "bytes": 209324,
+    "license": "CC-BY-4.0",
+    "attribution": "Google FLEURS / FLoRes-101 speech and text contributors; Conneau et al. (2022)",
+    "source": "https://huggingface.co/datasets/google/fleurs",
+    "changes": "Viewer-provided WAV (encoding 3, 32 bit) converted to canonical PCM16 WAV; no trimming"
+  },
+  "mixed": {
+    "reference": "Потім Лаккха Сінг взяв на себе ініціативу у співі бгаджан. When you call someone who is thousands of miles away, you are using a satellite.",
+    "license": "CC-BY-4.0",
+    "changes": "Concatenated uk and en validation row 0, with 1 second inserted silence; two speakers, sentence-level switch",
+    "sha256": "8054736053ccfd52b2d7820cf1ff54903f3ed010f0f571a035345b9f628727b4"
+  }
+}

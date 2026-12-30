@@ -1,0 +1,8 @@
+# Preserve the upstream bytes verified against upstream.lock.json.
+/vendor/tinyasr/** text=auto eol=lf
+
+# SDK member hashes must be identical in a checkout and source archive.
+/app/*.mjs text eol=lf
+/LICENSE text eol=lf
+/licenses/*.txt text eol=lf
+/THIRD_PARTY_NOTICES.md text eol=lf

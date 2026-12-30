@@ -1,0 +1,9 @@
+{
+  "package": "ogg-opus-decoder",
+  "version": "1.7.5",
+  "file": "dist/ogg-opus-decoder.min.js",
+  "bytes": 117566,
+  "sha256": "c5055d3410ca02728d10708e154b47219c38ceef52155f18702e34204150651f",
+  "enhancement": "none",
+  "source": "https://github.com/eshaz/wasm-audio-decoders/tree/main/src/ogg-opus-decoder"
+}

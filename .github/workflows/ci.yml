@@ -1,0 +1,42 @@
+name: Cvit Speech checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Fetch locked inputs
+        run: |
+          rustup show
+          cargo fetch --locked
+          npm ci --prefix examples/audiobook --ignore-scripts
+          python tools/prepare.py --models
+      - name: Build native and browser adapters
+        run: |
+          python tools/build_native.py
+          python tools/build.py
+      - name: Check behavior and formatting
+        run: |
+          cargo fmt --check -p cvit-speech-core -p cvit-speech-wasm -p speech-executor
+          python tools/build_native.py --test
+          npm test
+          node tests/node-engine.mjs
+          python -m unittest discover -s tests
