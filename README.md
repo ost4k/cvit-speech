@@ -10,10 +10,10 @@ The browser SDK supports local dictation and timed captions for audio and video.
 
 ## Browser SDK
 
-Download the [browser SDK](https://github.com/ost4k/cvit-speech/releases/download/v0.1.0/cvit-speech-0.1.0-browser.zip) or install the [tarball](https://github.com/ost4k/cvit-speech/releases/download/v0.1.0/cvit-speech-0.1.0.tgz) with npm.
+Download the [browser SDK](https://github.com/ost4k/cvit-speech/releases/download/v0.1.0/cvit-speech-0.1.0-browser.zip) or save the [tarball](https://github.com/ost4k/cvit-speech/releases/download/v0.1.0/cvit-speech-0.1.0.tgz) in your project directory and install it with npm.
 
 ```sh
-npm install https://github.com/ost4k/cvit-speech/releases/download/v0.1.0/cvit-speech-0.1.0.tgz
+npm install ./cvit-speech-0.1.0.tgz
 ```
 
 The SDK excludes weights. From a checkout of the matching tag run
