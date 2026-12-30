@@ -9,4 +9,6 @@ The browser archive contains the minimal microphone example in
 supplying the matching model files. The private combined package and the
 public SDK use the same worker modules.
 
-No registry upload or release creation occurs. The SDK excludes the demo decoder, FFmpeg and the weights. Keep the model archive separate pending the training-data attribution review in LICENSING.md. For native use follow INTEGRATION.md and provide FFmpeg and FFprobe separately.
+The public ZIP includes a publishable package.json and the optional streaming adapter. Extract only this ZIP into a fresh directory, run `npm pack --ignore-scripts`, verify the tarball inventory and test it in a clean consumer. Publish the verified tarball with `npm publish <tarball> --access public`. The source project and combined Reader archive remain private npm packages.
+
+No registry upload or release creation occurs during the build. The SDK excludes the demo decoder, FFmpeg and the weights. Keep the model archive separate pending the training-data attribution review in LICENSING.md. For native use follow INTEGRATION.md and provide FFmpeg and FFprobe separately.

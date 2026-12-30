@@ -1,4 +1,4 @@
-# Cvit Speech 0.1.0
+# Cvit Speech 0.2.0
 
 Cvit Speech is licensed under [Apache-2.0](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for dependencies and data.
 
@@ -10,11 +10,14 @@ The browser SDK supports local dictation and timed captions for audio and video.
 
 ## Browser SDK
 
-Download the [browser SDK](https://github.com/ost4k/cvit-speech/releases/download/v0.1.0/cvit-speech-0.1.0-browser.zip) or save the [tarball](https://github.com/ost4k/cvit-speech/releases/download/v0.1.0/cvit-speech-0.1.0.tgz) in your project directory and install it with npm.
+Install the browser library from npm. For longer media, install the optional streaming decoder as well.
 
 ```sh
-npm install ./cvit-speech-0.1.0.tgz
+npm install @cvit/speech
+npm install mediabunny@^1.66.8
 ```
+
+Import `createLocalSpeech` from `@cvit/speech/browser` for short recordings or `@cvit/speech/streaming` for windowed decoding. The latter reads only the requested ranges using Mediabunny and browser codecs. The default attachment limits are 30 MB and one hour. Applications can override both. Continuous dictation with `onSegment` has no fixed total duration. See [SDK setup](docs/SDK.md) and [integration](docs/INTEGRATION.md).
 
 The SDK excludes weights. From a checkout of the matching tag run
 `python tools/prepare.py --models` and copy the three verified model files
@@ -78,7 +81,7 @@ The complete TinyASR source and build script are in `vendor/tinyasr/`. `build.py
 4. Allow microphone access for this origin and wait for **Microphone active**. The demo refines the interim transcript after you stop.
 5. Download TXT, JSON, SRT, or WebVTT after file transcription or after selecting **Stop dictation**.
 
-Short WAV files and dictation sessions are limited to 120 seconds. WAV support covers RIFF, 16-, 24-, and 32-bit PCM or float32, mono or stereo, 8–48 kHz, and files up to 32 MiB. MP3, video, RF64, and other formats are currently unsupported. The demo validates WAV before native decoding. The browser converts it to mono at 16 kHz.
+The short WAV demo accepts up to 120 seconds. This is a demo input limit. WAV support covers RIFF, 16-, 24-, and 32-bit PCM or float32, mono or stereo, 8–48 kHz, and files up to 32 MiB. This WAV input does not accept MP3, video or RF64. For MP3 and video use the attachment SDK. The demo validates WAV before native decoding. The browser converts it to mono at 16 kHz.
 
 The microphone path runs from a 16 kHz AudioContext through an AudioWorklet and a Web Worker to a TinyASR session. It neither plays the audio through speakers nor records it to a file. The JavaScript queue holds at most two seconds of PCM, including the request in progress. Overload stops dictation and marks the result as truncated. **Cancel** stops the audio tracks and the worker. **Stop dictation** processes the audio already received and finalizes the transcript. After cancellation, the next run prepares the model from cache again.
 
@@ -95,7 +98,7 @@ python tools/serve_lab.py
 
 Open **http://127.0.0.1:18767/**. **In the browser** is the default. Selecting **On the server** sends the file to this loopback origin. Dictation runs in the browser.
 
-The server accepts WAV and Ogg Opus up to 512 MiB and 3 hours, one recording at a time. During processing, the interface shows the duration, completed chunks, and worker assignments. Economy uses one worker. Automatic uses up to four. Maximum adds workers as chunks finish, up to eight within the current CPU budget, estimated available memory, and number of chunks. Higher-load modes become available when resources allow. Mode selection does not benchmark speed.
+The demo server accepts WAV and Ogg Opus up to 512 MiB and 3 hours, one recording at a time. During processing, the interface shows the duration, completed chunks, and worker assignments. Economy uses one worker. Automatic uses up to four. Maximum adds workers as chunks finish, up to eight within the current CPU budget, estimated available memory, and number of chunks. Higher-load modes become available when resources allow. Mode selection does not benchmark speed.
 
 The server stores temporary files and PCM in `.local/tmp/speech-lab/` outside the web root. Rust prepares windows, runs recognition, maintains the SQLite queue, and sends progress events to the demo's local HTTP interface. It deletes temporary files after normal completion or an error. Server processing continues when the tab closes. The current result is available until another run begins or the process stops. This mode is local and single-user.
 

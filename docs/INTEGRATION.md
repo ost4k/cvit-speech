@@ -1,5 +1,27 @@
 # Cvit Speech integration
 
+## Streaming media
+
+Install `npm install @cvit/speech mediabunny@^1.66.8`. Use a bundler or import map to resolve the optional Mediabunny peer. It is separate from the Reader build. Supply the [model files](https://github.com/ost4k/cvit-speech/blob/v0.2.0/docs/SDK.md) on your own origin.
+
+```js
+import { createLocalSpeech } from '@cvit/speech/streaming';
+
+const speech = createLocalSpeech();
+try {
+  const result = await speech.transcribeAttachment(file, {
+    language: 'uk,en',
+    limits: { maxBytes: 800_000_000, maxDurationSeconds: 6 * 3600 },
+    onProgress: ({ percent }) => console.log(percent),
+  });
+  console.log(result.text);
+} finally {
+  speech.dispose();
+}
+```
+
+The streaming adapter reads a Blob through a 4 MiB source cache and renders up to 60 seconds of mono PCM per window. MP4, WebM, Ogg, MP3 and WAV require a decodable primary audio track with one or two channels. Browser codec support varies. A failed stream is never retried as a whole-file decode. Pass an AbortSignal as `signal` to cancel. Metadata, text and timestamps still grow with the recording. Choose application limits appropriate for your devices.
+
 ## Chat and dictation in the browser
 
 Build with `python tools/build.py --reader-only`. The archive in
@@ -106,9 +128,9 @@ With either interactive option, the first window covers up to 12 seconds. A seek
 
 - For a live preview, pass the same `MediaStream` as the recorder and the allowed recording duration. The library uses the audio track and keeps the recorder tracks active when transcription ends. The audio context passed with the stream must run at 16 kHz and remains owned by the recorder. `stop()` finishes processing captured audio. `cancel()` and `AbortSignal` stop transcription.
 - For the final transcript of a chat recording, pass the complete `Blob` to `transcribeAttachment`. This includes the start if the engine was still loading and the tail after a live queue overflow. The same path handles a locally decrypted attachment. Pass the validated media duration in seconds and cancel if the message becomes unavailable. The result has `complete: true` only after all windows are processed successfully.
-- The standard limits for a voice message are 30,000,000 bytes and 3,600 seconds. For custom Reader settings or another media type, pass the applicable limits, up to 100,000,000 bytes and 3,600 seconds. Recognition processes the full recording in windows of up to 60 seconds with 4 seconds of overlap, returning absolute timestamps. Exceeding a limit, a material duration mismatch, or an incomplete window returns an error.
+- The standard limits for a voice message are 30,000,000 bytes and 3,600 seconds. Override either value with limits.maxBytes or limits.maxDurationSeconds. Byte and sample counts must be positive safe integers. Recognition processes the full recording in windows of up to 60 seconds with 4 seconds of overlap, returning absolute timestamps. Exceeding a limit, a material duration mismatch, or an incomplete window returns an error.
 - The built-in decoder uses Web Audio for Ogg/Opus, WebM/Opus, MP4/AAC, WAV, and MP3 when the browser supports the codec and container. It decodes the whole file into a buffer, so validate memory use on target devices before allowing longer recordings. If the browser cannot decode a format, provide a local `decodeAttachment`. It returns 16 kHz mono PCM as a `Float32Array` or an object with a sample count in `length` and a `read(start, end)` method for sequential window reads.
-- To start dictation, call `startLive` after a user action without providing a `stream`. The library opens the microphone. In this mode the session closes any supplied `audioContext` when it ends. Live capture is limited to 3,600 seconds. The worker finalizes parts of up to 120 seconds on a shared timeline. The cold-start queue holds up to 30 seconds of PCM. `onLimit` also reports queue overflow. If the queue overflows, stop the session and mark the final result as partial.
+- To start dictation, call `startLive` after a user action without providing a `stream`. The library opens the microphone. In this mode the session closes any supplied `audioContext` when it ends. Live capture defaults to 3,600 seconds. Set maxDurationSeconds for a different limit. For continuous dictation pass onSegment without maxDurationSeconds. Append each finalized segment and append the last result from stop() once. Segment timestamps are local to that segment. The continuous queue holds up to 30 seconds. The worker finalizes parts of up to 120 seconds on a shared timeline. The cold-start queue holds up to 30 seconds of PCM. `onLimit` also reports queue overflow. If the queue overflows, stop the session and mark the final result as partial.
 
 An optional injected `createEngine()` returns a new local instance per operation. For attachments, it implements `transcribe(pcm, language)` and `cancel()`. For live mode, it also implements `startLive(language, { maxSamples })`, `pushLive(pcm)`, and `finishLive()`. An engine may expose its own limit in `maxSeconds`. Starting live transcription returns an error if the engine's limit is below the requested duration.
 
@@ -126,7 +148,7 @@ speech-executor transcribe --audio <local-file> --scratch-dir <private-directory
 
 The compatibility command `python tools/transcribe_audiobook.py` accepts the same arguments and forwards them to the native command.
 
-The command supports WAV and Ogg with an audio track, up to 512 MiB and 3 hours. `--workers` sets the maximum parallel workers per book, from 1 to 8. The command reads decoded audio through an FFmpeg pipe and keeps a bounded number of PCM windows in memory. The compatibility argument `--scratch-dir` must point to an existing directory. On error, the command exits with a nonzero status and writes a message to stderr.
+The command supports WAV and Ogg with an audio track, with defaults of 512 MiB and 3 hours. Override these on the transcribe command with `--max-bytes` and `--max-seconds`. The HTTP demo retains its own limits. `--workers` sets the maximum parallel workers per book, from 1 to 8. The command reads decoded audio through an FFmpeg pipe and keeps a bounded number of PCM windows in memory. The compatibility argument `--scratch-dir` must point to an existing directory. On error, the command exits with a nonzero status and writes a message to stderr.
 
 The result includes `schemaVersion`, `complete`, `language`, `durationSeconds`, `sourceSha256`, `modelRevision`, and `words` with absolute timestamps. The background job must verify the source audio hash before accepting the result. Matching timestamps to chapter text is a separate stage. Application deployments need a process supervisor that limits CPU, RAM, disk, and run time and terminates the decoder child process on forced cancellation. The local demo's progress mode prepares a working SQLite queue in a private directory.
 

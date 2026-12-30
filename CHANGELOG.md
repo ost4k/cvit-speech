@@ -1,5 +1,12 @@
 # Cvit Speech changelog
 
+## 0.2.0
+
+- Add an optional streaming entry point for long audio and video attachments.
+- Allow applications to set attachment, microphone and native file limits.
+- Demonstrate continuous dictation across segment boundaries.
+- Package the browser SDK for npm without weights or demo dependencies.
+
 ## 0.1.0
 
 - Support continuous editor dictation with bounded audio buffering and segment callbacks.

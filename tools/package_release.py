@@ -57,9 +57,24 @@ def main():
                             raise ValueError(f"Model digest mismatch: {name}")
                         data.writestr(name, content)
                     else:
+                        if name == "package.json":
+                            manifest = json.loads(content)
+                            manifest.pop("private")
+                            manifest.update({
+                                "description": "Local Ukrainian and English speech recognition, dictation and timed captions with WebAssembly",
+                                "repository": {"type": "git", "url": "git+https://github.com/ost4k/cvit-speech.git"},
+                                "publishConfig": {"access": "public"},
+                                "peerDependencies": {"mediabunny": "^1.66.8"},
+                                "peerDependenciesMeta": {"mediabunny": {"optional": True}},
+                            })
+                            manifest["exports"]["."] = "./local-speech.mjs"
+                            manifest["exports"]["./streaming"] = "./streaming.mjs"
+                            content = json.dumps(manifest, indent=2).encode() + b"\n"
                         sdk.writestr(name, content)
                         if name.startswith("licenses/") or name in {"LICENSE", "THIRD_PARTY_NOTICES.md"}:
                             data.writestr(name, content)
+                sdk.write(work / "app/streaming.mjs", "streaming.mjs")
+                sdk.write(work / "docs/SDK.md", "README.md")
                 sdk.write(work / "docs/INTEGRATION.md", "INTEGRATION.md")
                 for name in ("dictation.html", "dictation.mjs"):
                     sdk.write(work / "examples/dictation" / name, name)
