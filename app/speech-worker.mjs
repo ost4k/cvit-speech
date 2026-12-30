@@ -297,11 +297,15 @@ function finishPart() {
 // Bound the working set even for mixed mode, which needs the original PCM
 // for its final pass. Preserve one absolute timeline across engine sessions.
 let recording;
-function startLive(language, recognitionMode) {
+function startLive(language, recognitionMode, requested) {
+  // Segmented capture restarts the worker for each part.
+  const maxSamples = requested === Infinity || requested === undefined
+    ? LIMITS.liveSeconds * LIMITS.sampleRate : requested;
+  if (!Number.isSafeInteger(maxSamples) || maxSamples < 1) throw new RangeError('Invalid live limit.');
   const profile = new AdaptiveDecode(recognitionMode);
   startPart(language, profile);
-  recording = { language, profile, words: [], samples: 0, inferenceMs: 0, started: performance.now() };
-  return { started: true, maxSeconds: LIMITS.liveSeconds };
+  recording = { language, profile, maxSamples, words: [], samples: 0, inferenceMs: 0, started: performance.now() };
+  return { started: true, maxSeconds: maxSamples / LIMITS.sampleRate };
 }
 function commitPart() {
   const part = finishPart();
@@ -315,7 +319,7 @@ function commitPart() {
 }
 function pushLive(pcm, pendingSeconds) {
   if (!live || !(pcm instanceof Float32Array) || !pcm.length || pcm.length > 4096 ||
-      recording.samples + live.samples + pcm.length > LIMITS.liveSeconds * LIMITS.sampleRate) {
+      recording.samples + live.samples + pcm.length > recording.maxSamples) {
     throw new Error('Invalid live audio or duration.');
   }
   let checkpoint;
@@ -377,7 +381,7 @@ self.onmessage = async ({ data }) => {
         break;
       }
       case 'transcribe': result = transcribe(id, data.pcm, data.language, data.beam); break;
-      case 'live-start': result = startLive(data.language, data.recognitionMode); break;
+      case 'live-start': result = startLive(data.language, data.recognitionMode, data.maxSamples); break;
       case 'live-push': result = pushLive(data.pcm, data.pendingSeconds); break;
       case 'live-finish': result = finishLive(); break;
       case 'book': {

@@ -41,10 +41,14 @@ fn main() -> ExitCode {
 }
 
 fn transcribe(args: &[OsString]) -> Result<()> {
-    let options = options(
-        args,
-        &["--audio", "--scratch-dir", "--language", "--workers"],
-    )?;
+    let mut keys = vec!["--audio", "--scratch-dir", "--language", "--workers"];
+    for key in ["--max-bytes", "--max-seconds"] {
+        if args.iter().step_by(2).any(|arg| arg == key) {
+            keys.push(key);
+        }
+    }
+    let options = options(args, &keys)?;
+    let limit = |key: &str| options.get(key).map(|v| v.to_string_lossy());
     if !Path::new(options["--scratch-dir"]).is_dir() {
         return Err("Scratch directory must exist".into());
     }
@@ -53,6 +57,14 @@ fn transcribe(args: &[OsString]) -> Result<()> {
         &default_models()?,
         options["--language"].to_str().ok_or("Invalid language")?,
         integer(options["--workers"])?,
+        limit("--max-bytes")
+            .map(|s| s.parse())
+            .transpose()?
+            .unwrap_or(decode::MAX_BYTES),
+        limit("--max-seconds")
+            .map(|s| s.parse())
+            .transpose()?
+            .unwrap_or(decode::MAX_SECONDS),
     )?;
     output(&result)
 }

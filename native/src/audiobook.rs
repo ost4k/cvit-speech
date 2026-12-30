@@ -109,12 +109,14 @@ pub fn transcribe(
     files: &ModelFiles,
     language: &str,
     workers: usize,
+    max_bytes: u64,
+    max_seconds: f64,
 ) -> Result<Transcript> {
     let languages = languages(language).ok_or("Unsupported language")?;
     if !(1..=8).contains(&workers) {
         return Err("Expected 1 to 8 workers".into());
     }
-    let recording = Recording::inspect(audio)?;
+    let recording = Recording::inspect_with_limits(audio, max_bytes, max_seconds)?;
     let mut decoder = recording.decode(audio)?;
     let (send, receive) = mpsc::sync_channel::<Window>(workers);
     let receive = Arc::new(Mutex::new(receive));

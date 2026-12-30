@@ -375,7 +375,7 @@ test('browser entry reuses a warm worker and unloads it on idle', async t => {
   speech.dispose();
 });
 
-test('attachment spans the entire hour and rejects a longer requested capture', async () => {
+test('attachment spans the entire hour and rejects unsafe sample counts', async () => {
   let last = 0;
   const speech = createLocalSpeech({
     createEngine: () => ({ transcribe: () => ({ words: [] }), cancel() {} }),
@@ -386,7 +386,20 @@ test('attachment spans the entire hour and rejects a longer requested capture', 
   const result = await speech.transcribeAttachment(new Blob(['audio']));
   assert.equal(result.durationSeconds, 3600);
   assert.equal(last, 57600000);
-  await assert.rejects(speech.startLive({ maxDurationSeconds: 3601 }), RangeError);
+  const extended = { maxBytes: 200_000_000, maxDurationSeconds: 7200 };
+  const reader = createLocalSpeech({
+    createEngine: () => ({ transcribe: () => ({ words: [] }), cancel() {} }),
+    decodeAttachment: () => ({ length: 57600001, read(start, end) {
+      assert.ok(end - start <= 960000);
+      return new Float32Array(end - start);
+    } }),
+  });
+  const blob = new Blob(['voice']);
+  await assert.rejects(reader.transcribeAttachment(blob), RangeError);
+  await assert.rejects(reader.transcribeAttachment(blob, { limits: { maxBytes: 3 } }), RangeError);
+  const longer = await reader.transcribeAttachment(blob, { limits: extended });
+  assert.ok(longer.durationSeconds > 3600);
+  await assert.rejects(speech.startLive({ maxDurationSeconds: Number.MAX_SAFE_INTEGER }), RangeError);
 });
 
 test('thirteen-minute interactive audio decodes each sample once while keeping context for ASR', async () => {

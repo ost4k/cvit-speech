@@ -13,11 +13,14 @@ def main():
     parser.add_argument('--scratch-dir', type=Path, required=True)
     parser.add_argument('--language', choices=('uk', 'en', 'uk,en'), required=True)
     parser.add_argument('--workers', type=int, choices=range(1, 9), default=1)
+    parser.add_argument('--max-bytes', type=int, default=512 * 1024 * 1024)
+    parser.add_argument('--max-seconds', type=float, default=10800)
     args = parser.parse_args()
     try:
         return subprocess.call(command('transcribe', '--audio', args.audio.resolve(strict=True),
                                        '--scratch-dir', args.scratch_dir, '--language', args.language,
-                                       '--workers', args.workers))
+                                       '--workers', args.workers, '--max-bytes', args.max_bytes,
+                                       '--max-seconds', args.max_seconds))
     except OSError:
         print('Audiobook transcription failed.', file=sys.stderr)
         return 1

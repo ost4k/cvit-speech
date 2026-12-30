@@ -25,8 +25,8 @@ function planWindows(length, interactive) {
 }
 
 function sampleLimit(seconds) {
-  if (!Number.isFinite(seconds) || seconds <= 0 || seconds > 3600) {
-    throw new RangeError('Expected a recording limit between 0 and 3600 seconds.');
+  if (!Number.isFinite(seconds) || seconds <= 0 || seconds * LIMITS.sampleRate > Number.MAX_SAFE_INTEGER) {
+    throw new RangeError('Expected a recording limit representable as a positive safe sample count.');
   }
   const samples = Math.floor(seconds * LIMITS.sampleRate);
   if (!samples) throw new RangeError('The recording limit is shorter than one sample.');
@@ -191,9 +191,10 @@ export function createLocalSpeech({ createEngine, decodeAttachment = decodeChatA
       getPlaybackTime, onProgress, attachmentWorkers: workers = attachmentWorkers, adaptiveWorkers = false } = {}) {
       signal?.throwIfAborted();
       if (![1, 2, 3, 4].includes(workers)) throw new RangeError('Expected one to four attachment workers.');
-      const maxSamples = sampleLimit(limits.maxDurationSeconds);
-      if (!Number.isSafeInteger(limits.maxBytes) || limits.maxBytes < 1 || limits.maxBytes > 100_000_000 ||
-          !(blob instanceof Blob) || blob.size === 0 || blob.size > limits.maxBytes) {
+      const maxSamples = sampleLimit(limits.maxDurationSeconds ?? voiceLimits.maxDurationSeconds);
+      const maxBytes = limits.maxBytes ?? voiceLimits.maxBytes;
+      if (!Number.isSafeInteger(maxBytes) || maxBytes < 1 ||
+          !(blob instanceof Blob) || blob.size === 0 || blob.size > maxBytes) {
         throw new RangeError('Attachment exceeds the configured byte limit.');
       }
       const decodeOptions = { signal, sampleRate: LIMITS.sampleRate, maxSamples, expectedDurationSeconds };

@@ -129,10 +129,10 @@ export function browserRuntime({ onProgress = () => {}, recognitionMode = 'auto'
         }));
         return workers.filter(Boolean);
       },
-      async startLive(language = 'uk') {
+      async startLive(language = 'uk', { maxSamples } = {}) {
         await load(language);
         if (current !== token) throw new DOMException('Canceled', 'AbortError');
-        return worker.startLive(language, { recognitionMode });
+        return worker.startLive(language, { recognitionMode, maxSamples });
       },
       pushLive(pcm, pendingSeconds) {
         if (current !== token) throw new DOMException('Canceled', 'AbortError');

@@ -42,7 +42,7 @@ export class SpeechClient {
   }
   transcribeBook(file, language) { return this.#request('book', { file, language }); }
   pauseBook(paused) { return this.#request('book-pause', { paused }); }
-  startLive(language, { recognitionMode } = {}) { return this.#request('live-start', { language, recognitionMode }); }
+  startLive(language, { recognitionMode, maxSamples } = {}) { return this.#request('live-start', { language, recognitionMode, maxSamples }); }
   pushLive(pcm, pendingSeconds) { return this.#request('live-push', { pcm, pendingSeconds }, [pcm.buffer]); }
   finishLive() { return this.#request('live-finish'); }
   cancel(message = 'Canceled. The model was unloaded from memory.') {

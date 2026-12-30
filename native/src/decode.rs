@@ -33,7 +33,7 @@ impl fmt::Display for MediaError {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         formatter.write_str(match self {
             Self::Format => "Expected WAV or Ogg audio",
-            Self::Duration => "Audio must be up to three hours long",
+            Self::Duration => "Recording exceeds the configured duration or has an invalid duration",
         })
     }
 }
@@ -78,10 +78,17 @@ pub struct Recording {
 
 impl Recording {
     pub fn inspect(audio: &Path) -> Result<Self> {
+        Self::inspect_with_limits(audio, MAX_BYTES, MAX_SECONDS)
+    }
+
+    pub fn inspect_with_limits(audio: &Path, max_bytes: u64, max_seconds: f64) -> Result<Self> {
+        if max_bytes == 0 || !max_seconds.is_finite() || max_seconds <= 0.0 {
+            return Err("Expected positive recording limits".into());
+        }
         let mut file = File::open(audio)?;
         let info = file.metadata()?;
-        if !info.is_file() || info.len() > MAX_BYTES {
-            return Err("Audio must be a local file of up to 512 MiB".into());
+        if !info.is_file() || info.len() > max_bytes {
+            return Err("Audio must be a local file within the configured byte limit".into());
         }
         let mut signature = [0; 12];
         if info.len() < signature.len() as u64 {
@@ -124,14 +131,14 @@ impl Recording {
             .take(128)
             .read_to_string(&mut output)?;
         let seconds: f64 = output.trim().parse()?;
-        if !(seconds > 0.0 && seconds <= MAX_SECONDS) {
+        if !(seconds > 0.0 && seconds <= max_seconds) {
             return Err(MediaError::Duration.into());
         }
 
         let mut hash = Sha256::new();
         hash.update(signature);
         let bytes = io::copy(
-            &mut file.take(MAX_BYTES + 1 - signature.len() as u64),
+            &mut file.take(info.len() - signature.len() as u64 + 1),
             &mut hash,
         )?;
         if bytes + signature.len() as u64 != info.len() {

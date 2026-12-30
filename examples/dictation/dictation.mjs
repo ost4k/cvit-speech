@@ -28,14 +28,14 @@ async function finish(job) {
   try {
     const result = await job.session.stop();
     if (active !== job) return;
-    committed.textContent = result.text;
+    committed.textContent = job.prefix + result.text;
     reset(result.complete ? 'Finished' : 'Interrupted. Check the last words.');
   } catch (error) { if (active === job) reset(error.message); }
 }
 
 button.onclick = async () => {
   if (active) return finish(active);
-  const job = active = { controller: new AbortController() };
+  const job = active = { prefix: '', controller: new AbortController() };
   language.disabled = true;
   button.textContent = 'Cancel';
   status.textContent = 'Preparing microphone…';
@@ -43,8 +43,13 @@ button.onclick = async () => {
     job.session = await speech.startLive({
       language: language.value,
       signal: job.controller.signal,
+      onSegment({ text }) {
+        if (text) job.prefix += text + ' ';
+        committed.textContent = job.prefix;
+        partial.textContent = '';
+      },
       onPartial({ text, committedText }) {
-        committed.textContent = committedText;
+        committed.textContent = job.prefix + committedText;
         partial.textContent = text.slice(committedText.length);
       },
       onLimit() { void finish(job); },
