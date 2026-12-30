@@ -86,7 +86,9 @@ pub fn recognize(engine: &Engine, raw: &[u8], languages: &[&str]) -> Result<Infe
                 }
                 let audio = &rest[..cvit_speech_core::language_span(rest)];
                 let detector = engine.detector.get().ok_or("Missing language detector")?;
-                let (language, _) = detector.detect(audio, languages).ok_or("Language unknown")?;
+                let (language, _) = detector
+                    .detect(audio, languages)
+                    .ok_or("Language unknown")?;
                 (audio, language)
             }
             _ => return Err("Invalid languages".into()),
