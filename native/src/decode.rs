@@ -33,7 +33,7 @@ impl fmt::Display for MediaError {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         formatter.write_str(match self {
             Self::Format => "Expected WAV or Ogg audio",
-            Self::Duration => "Recording exceeds the configured duration or has an invalid duration",
+            Self::Duration => "Invalid duration or configured duration exceeded",
         })
     }
 }
