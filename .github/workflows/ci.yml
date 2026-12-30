@@ -1,42 +1,28 @@
-name: Cvit Speech checks
-
+name: Publish Cvit Speech 0.1.0
 on:
   push:
-  pull_request:
-
+    branches: [release-assets-v0.1.0]
 permissions:
-  contents: read
-
+  contents: write
 jobs:
-  check:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        os: [ubuntu-24.04, windows-2025]
+  publish:
+    if: github.repository == 'ost4k/cvit-speech'
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.13'
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '22'
-      - name: Fetch locked inputs
+          fetch-tags: true
+          fetch-depth: 0
+      - name: Verify release files
+        working-directory: distribution
         run: |
-          rustup show
-          cargo fetch --locked
-          npm ci --prefix examples/audiobook --ignore-scripts
-          python tools/prepare.py --models
-      - name: Build native and browser adapters
+          test "$(git rev-parse v0.1.0^{commit})" = 0a990748eaaab6df0d1355b441f6027112da66e2
+          sha256sum -c SHA256SUMS
+      - name: Publish checked packages
+        working-directory: distribution
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python tools/build_native.py
-          python tools/build.py
-      - name: Check behavior and formatting
-        run: |
-          cargo fmt --check -p cvit-speech-core -p cvit-speech-wasm -p speech-executor
-          python tools/build_native.py --test
-          npm test
-          node tests/node-engine.mjs
-          python -m unittest discover -s tests
+          gh release create v0.1.0 --verify-tag --title "Cvit Speech 0.1.0" --notes-file notes.md \
+            cvit-speech-0.1.0-browser.zip cvit-speech-0.1.0-source.zip cvit-speech-0.1.0.tgz SHA256SUMS
